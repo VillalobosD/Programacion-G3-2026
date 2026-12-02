@@ -18,3 +18,19 @@ Compruebe: python verificar.py r1
 
 # Escriba TODO su código debajo de esta línea
 
+from pathlib import Path
+
+import pandas as pd
+
+DATOS = Path(__file__).parent / "nacimientos_defunciones.csv"
+datos = pd.read_csv(DATOS)
+
+cantidad_filas = len(datos)
+print ("Cantidad de registros:", cantidad_filas)
+primer_anio = datos['Año'].min()
+print ("Año más antiguo:", primer_anio)
+ultimo_anio = datos['Año'].max()
+print ("Año más reciente:", ultimo_anio)
+ultimos = datos.tail(5)
+print ("Últimos 5 registros:\n", ultimos)
+

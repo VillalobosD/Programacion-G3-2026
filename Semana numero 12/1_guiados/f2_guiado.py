@@ -17,3 +17,8 @@ Compruebe: python verificar.py g2
 
 # Escriba TODO su código debajo de esta línea
 
+import pandas as pd
+from pathlib import Path
+DATOS = Path(__file__).parent / "nacimientos_defunciones.csv"
+
+nacimientos = datos ["naciemintos"]
