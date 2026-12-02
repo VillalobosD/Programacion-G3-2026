@@ -23,7 +23,9 @@ import pandas as pd
 DATOS = Path(__file__).parent / "nacimientos_defunciones.csv"
 datos = pd.read_csv(DATOS)
 
-filtro = (datos ["Año"] >= 1990) & (datos ["Año"] >=1999)
+filtro = (datos ["Año"] >= 1990) and (datos ["Año"] <=1999)
 print(filtro)
 noventas = datos[filtro]
 print ("decada de los noventas", noventas)
+
+
