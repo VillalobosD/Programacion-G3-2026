@@ -32,14 +32,13 @@ Compruebe: python verificar.py app
 
 © 2026 Prof. Andrés Mena Abarca · TD10 Programación · Material de uso educativo.
 """
-import matplotlib.pyplot as plt
+
 # Escriba TODO su código debajo de esta línea
 
 from datos import preparar_datos
 
 from analisis import filtrar_periodo, resumen
 
-from graficos import graficar_tendencia, graficar_periodo, graficar_saldo
 
 df = preparar_datos()
 if df is None:
@@ -71,29 +70,26 @@ else:
          print(periodo)
       elif opcion == "3":
          limite = int(input("Ingrese el límite de saldo: "))
-         # Aquí debería ir la función que filtra por saldo menor que el límite
+         saldo_menor = df[df["Saldo"] < limite][["Año", "Saldo"]]
+         print(saldo_menor)
       elif opcion == "4":
-         # Aquí debería ir la función que encuentra el año récord de nacimientos y defunciones
-         record_nacimientos = df.loc[df['Nacimientos'].idxmax()]
-
+         anio_nacimientos = df.loc[df["Nacimientos"].idxmax()]
+         anio_defunciones = df.loc[df["Defunciones"].idxmax()]
+         print(f"Año récord de nacimientos: {anio_nacimientos['Año']} con {anio_nacimientos['Nacimientos']} nacimientos.")
+         print(f"Año récord de defunciones: {anio_defunciones['Año']} con {anio_defunciones['Defunciones']} defunciones.")
       elif opcion == "5":
-         # Aquí debería ir la función que responde a la pregunta inventada
-         mi_pregunta = "¿Cuál es el año con el mayor saldo?"
+         mi_pregunta = input("Ingrese su pregunta: ")
+         # Aquí puede agregar la lógica para responder a la pregunta del usuario
+         print(f"Su pregunta fue: {mi_pregunta}")
+         # Respuesta ficticia, ya que no se especifica cómo responder   
       elif opcion == "6":
-         graficar_tendencia(df, "grafico.png")
-         plt.show()  # Mostrar el gráfico generado
-         # Aquí debería ir la función que genera el gráfico de tendencia
-         print("Generando gráfico de tendencia...")
-      elif opcion == "7":
-         inicio = int(input("Ingrese el año inicial: "))
-         fin = int(input("Ingrese el año final: "))
-         # Aquí debería ir la función que genera el gráfico de un periodo
-         print(f"Generando gráfico del periodo {inicio}-{fin}...")
-      elif opcion == "8":
-         inicio = int(input("Ingrese el año inicial: "))
-         fin = int(input("Ingrese el año final: "))
-         # Aquí debería ir la función que genera las barras del saldo de un periodo
-         print(f"Generando gráfico de barras del saldo del periodo {inicio}-{fin}...") 
+         archivo = "grafico.png"
+         graficar_tendencia(df, archivo)
+         plt.show()
+
+         # Aquí puede agregar su propia pregunta y respuesta 
+
+         pass
       elif opcion == "0":
          break
          input("Saliendo del sistema. Presione Enter para cerrar...")
