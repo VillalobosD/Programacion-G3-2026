@@ -32,13 +32,14 @@ Compruebe: python verificar.py app
 
 © 2026 Prof. Andrés Mena Abarca · TD10 Programación · Material de uso educativo.
 """
-
+import matplotlib.pyplot as plt
 # Escriba TODO su código debajo de esta línea
 
 from datos import preparar_datos
 
 from analisis import filtrar_periodo, resumen
 
+from graficos import graficar_tendencia, graficar_periodo, graficar_saldo
 
 df = preparar_datos()
 if df is None:
@@ -69,11 +70,30 @@ else:
          periodo = filtrar_periodo(df, inicio, fin)
          print(periodo)
       elif opcion == "3":
-         pass
+         limite = int(input("Ingrese el límite de saldo: "))
+         # Aquí debería ir la función que filtra por saldo menor que el límite
       elif opcion == "4":
-         pass
+         # Aquí debería ir la función que encuentra el año récord de nacimientos y defunciones
+         record_nacimientos = df.loc[df['Nacimientos'].idxmax()]
+
       elif opcion == "5":
-         pass
+         # Aquí debería ir la función que responde a la pregunta inventada
+         mi_pregunta = "¿Cuál es el año con el mayor saldo?"
+      elif opcion == "6":
+         graficar_tendencia(df, "grafico.png")
+         plt.show()  # Mostrar el gráfico generado
+         # Aquí debería ir la función que genera el gráfico de tendencia
+         print("Generando gráfico de tendencia...")
+      elif opcion == "7":
+         inicio = int(input("Ingrese el año inicial: "))
+         fin = int(input("Ingrese el año final: "))
+         # Aquí debería ir la función que genera el gráfico de un periodo
+         print(f"Generando gráfico del periodo {inicio}-{fin}...")
+      elif opcion == "8":
+         inicio = int(input("Ingrese el año inicial: "))
+         fin = int(input("Ingrese el año final: "))
+         # Aquí debería ir la función que genera las barras del saldo de un periodo
+         print(f"Generando gráfico de barras del saldo del periodo {inicio}-{fin}...") 
       elif opcion == "0":
          break
          input("Saliendo del sistema. Presione Enter para cerrar...")

@@ -36,3 +36,14 @@ Compruebe: python verificar.py graficos
 """
 
 # Escriba TODO su código debajo de esta línea
+def graficar_tendencia(df, archivo):
+    import matplotlib.pyplot as plt
+
+    # Crear el gráfico de líneas
+    ejes = df.plot(x = 'Año', y = ['Nacimientos', 'Defunciones'], 
+                    title = 'Nacimientos y Defunciones en CR',
+                    xlabel = 'Año', ylabel = 'Cantidad',
+                    figsize = (10, 6))
+
+plt.savefig(archivo)
+return ejes

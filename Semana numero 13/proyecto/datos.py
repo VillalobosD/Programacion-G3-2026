@@ -67,6 +67,9 @@ def preparar_datos():
      else:
           return agregar_saldo(datos)
 
+def 
+
+
 if __name__ == "__main__":
      #print("ARCHIVO A LEER",RUTA)
      print(preparar_datos().head())
