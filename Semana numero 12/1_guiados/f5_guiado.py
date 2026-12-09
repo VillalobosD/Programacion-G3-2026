@@ -16,3 +16,65 @@ Compruebe: python verificar.py g5
 
 # Escriba TODO su código debajo de esta línea
 
+
+from pathlib import Path
+import pandas as pd
+import numpy as np
+
+DATOS = Path(__file__).parent / "nacimientos_defunciones.csv"
+datos = pd.read_csv(DATOS)
+
+# Calcular saldo
+
+datos['Saldo'] = datos['Nacimientos'] - datos['Defunciones']
+datos["Cambio_Anual"] = datos["Saldo"].diff()
+
+# Condiciones
+condiciones = [
+    datos['Cambio_Anual'] > 0,
+    datos['Cambio_Anual'] < 0,
+    datos['Cambio_Anual'] == 0
+]
+
+# Etiquetas
+etiquetas = [
+    "Crecimiento positivo",
+    "Decrecimiento",
+    "Crecimiento cero"
+]
+
+datos["indicador"] = np.select ( condiciones, etiquetas, default = "Sin Satos")
+
+print(datos.head())
+print(datos.tail())
+#ano con mas crecimiento y menos cremiciento
+filtro = datos['Saldo'].idxmax()
+
+anio_max = datos.loc[filtro]
+
+print(anio_max)
+
+print(f"Saldo mas alto: {anio_max ['Año']} con {anio_max['Saldo']} nacimientos mas que defunciones")
+
+filtro = datos['Saldo'].idxmin()
+
+anio_max = datos.loc[filtro]
+
+print(anio_max)
+
+print(f"Saldo mas bajo: {anio_max ['Año']} con {anio_max['Saldo']} nacimientos mas que defunciones")
+#calcular la variacion porcentual
+
+fila_max = datos['Cambio_Anual'].idxmax()
+
+
+print (datos.tail())
+
+ordenados = datos.sort_values("Saldo")
+print("\nLos 20 años con menor saldo poblacional son:")
+print(ordenados[["Año", "Saldo"]].head(10))
+
+
+ordenados = datos.sort_values("Saldo", ascending=False)
+print("\nLos 20 años con mayor saldo poblacional son:")
+print(ordenados[["Año", "Saldo"]].head(10))
